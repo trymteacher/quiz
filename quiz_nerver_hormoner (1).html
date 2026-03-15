@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz – Nerver og hormoner (Kap. 11, Element)</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  header { padding: 2rem 1rem; background: linear-gradient(135deg,#0ea5e9,#10b981); color: white; }
+  main { max-width: 900px; margin: auto; padding: 1rem; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius: 16px; padding:1rem 1.25rem; margin:1rem 0; box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+  h1,h2 { margin: .2rem 0; }
+  .q { font-weight:600; margin-bottom: .75rem; }
+  .options label { display:block; margin:.35rem 0; padding:.5rem .75rem; border:1px solid #374151; border-radius: 12px; cursor:pointer; }
+  .options input { margin-right:.5rem; }
+  button { background:#10b981; color:#071317; border:none; padding:.8rem 1.2rem; border-radius:12px; font-weight:700; cursor:pointer; }
+  button.secondary { background:#1f2937; color:#e5e7eb; border:1px solid #374151; }
+  .result { padding:1rem; border-radius:12px; background:#0b1120; border:1px solid #1f2937; }
+  .explain { color:#93c5fd; margin-top:.5rem; display:none; }
+  .correct { border-color:#22c55e; }
+  .wrong { border-color:#ef4444; }
+  footer { color:#94a3b8; font-size:.9rem; padding:2rem 1rem; }
+  .badge { display:inline-block; background:#0ea5e9; color:white; padding:.2rem .5rem; border-radius:999px; font-size:.75rem; margin-left:.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quiz: Nerver og hormoner – kommunikasjon i kroppen</h1>
+  <p>Kap. 11 i <em>Element</em> (Gyldendal). Tilpasset LK20 – kompetansemål etter 10. trinn <span class="badge">9.–10. trinn</span></p>
+</header>
+<main>
+  <section class="card">
+    <h2>Slik gjør dere</h2>
+    <ol>
+      <li>Velg ett svar per spørsmål.</li>
+      <li>Klikk <strong>Lever</strong> for å få poengsum og forklaringer.</li>
+      <li>Bruk <strong>Tilfeldig rekkefølge</strong> for å blande spørsmålene mellom runder.</li>
+    </ol>
+  </section>
+
+  <div id="quiz"></div>
+
+  <div class="card">
+    <button id="submitBtn">Lever</button>
+    <button id="shuffleBtn" class="secondary">Tilfeldig rekkefølge</button>
+  </div>
+
+  <div id="result" class="result" style="display:none"></div>
+
+  <section class="card">
+    <h2>Kompetansemål (LK20)</h2>
+    <p>Elevene skal kunne <em>sammenligne nervesystemet og hormonsystemet og beskrive hvordan rusmidler, legemidler, miljøgifter og doping påvirker signalsystemene</em> (Naturfag, etter 10. trinn).</p>
+  </section>
+</main>
+<footer>
+  © 2026 Lærerressurs laget av Trym Aasland med M365 Copilot. Kan fritt brukes i klasserommet.
+</footer>
+<script>
+const DATA = [{"q": "Hvilken struktur er IKKE en del av sentralnervesystemet?", "options": ["Storhjernen", "Lillehjernen", "Hjernestammen", "Perifere nerver"], "answer": 3, "why": "Sentralnervesystemet består av hjernen (storhjernen, lillehjernen, mellomhjernen/hypothalamus/hypofysen, hjernestammen) og ryggmargen. Perifere nerver hører til det perifere nervesystemet."}, {"q": "Hva er hovedoppgaven til storhjernen?", "options": ["Finmotorikk og balanse", "Regulere pust og hjerterytme", "Høyere kognitive funksjoner som språk, hukommelse og problemløsing", "Kun refleksbevegelser"], "answer": 2, "why": "Storhjernen står for bevisst tenkning, språk, hukommelse og planlegging."}, {"q": "Hva er hovedoppgaven til lillehjernen?", "options": ["Kontroll av hormoner", "Koordinasjon og balanse", "Produksjon av nerveimpulser", "Regulere kroppstemperatur"], "answer": 1, "why": "Lillehjernen finjusterer bevegelser og bidrar til balanse og koordinasjon."}, {"q": "Hva gjør hjernestammen først og fremst?", "options": ["Styrer bevisste tanker", "Kontrollerer pust, hjerterytme og våkenhet", "Lagrer minner", "Produserer insulin"], "answer": 1, "why": "Hjernestammen regulerer livsviktige, ubevisste funksjoner som pust, hjerterytme og blodtrykk."}, {"q": "Hvilken beskrivelse passer best for ryggmargen?", "options": ["Kjertel som lager hormoner", "Koblingssenter mellom hjerne og perifere nerver og sete for mange reflekser", "Del av fordøyelsessystemet", "Lokaliserer språkfunksjoner"], "answer": 1, "why": "Ryggmargen leder signaler mellom hjerne og kropp og håndterer mange refleksresponser."}, {"q": "Hvilke hormoner produseres hovedsakelig i eggstokkene (ovarier)?", "options": ["Insulin og glukagon", "Kortisol og adrenalin", "Østrogener og progesteron", "Tyroksin og kalsitonin"], "answer": 2, "why": "Eggstokkene lager blant annet østrogener (som østradiol) og progesteron."}, {"q": "Hvilket hormon produseres hovedsakelig i testiklene?", "options": ["Adrenalin", "Testosteron", "Prolaktin", "Tyroksin"], "answer": 1, "why": "Testiklene produserer testosteron, et viktig kjønnshormon."}, {"q": "Hva menes med et signalmolekyl i kroppen?", "options": ["Et hvilket som helst protein", "Et kjemisk budbringerstoff som påvirker celler med riktige reseptorer", "Kun stoffer i nervesystemet", "Bare vitaminer"], "answer": 1, "why": "Signalstoffer som hormoner virker på celler som har passende reseptorer og utløser en respons."}, {"q": "Hva beskriver best forskjellen mellom vannløselige og fettløselige hormoner?", "options": ["Vannløselige diffunderer gjennom membranen; fettløselige gjør ikke", "Fettløselige kan diffundere gjennom cellemembranen og binder ofte reseptorer inne i cellen, mens vannløselige binder reseptorer i cellemembranen", "Begge lagres alltid i vesikler", "Vannløselige hormoner binder aldri reseptorer"], "answer": 1, "why": "Fettløselige hormoner passerer membranen og binder ofte intracellulære reseptorer, mens vannløselige binder reseptorer i membranen."}, {"q": "Hvilken påstand stemmer best om cellemembranen og hormoner?", "options": ["Cellemembranen slipper lett gjennom vannløselige hormoner", "Cellemembranen er et fosfolipidlag som vannløselige hormoner normalt ikke passerer; de virker via reseptorer i membranen", "Cellemembranen består av sukker og slipper alt igjennom", "Fettløselige hormoner kan ikke passere membranen"], "answer": 1, "why": "Membranen er hovedsakelig fett (fosfolipider); vannløselige hormoner må binde til membranreseptorer."}, {"q": "Hva er en nerveimpuls?", "options": ["Et hormon i blodet", "Et elektrisk signal som ledes raskt langs en nervecelle", "En type blodcelle", "Kun en mekanisk bevegelse"], "answer": 1, "why": "Nerveceller leder raske elektriske signaler som kalles nerveimpulser."}, {"q": "Hva gjør en hjelpecelle (støttecelle) i nervesystemet?", "options": ["Produserer insulin", "Støtter, beskytter og forsyner nerveceller", "Er en synapse", "Er et kjønnsorgan"], "answer": 1, "why": "Hjelpeceller støtter og beskytter nerveceller og bidrar til et godt miljø rundt dem."}, {"q": "Hva er demens?", "options": ["En midlertidig hodepine", "En fellesbetegnelse for hjernesykdommer som gir varig kognitiv svikt og utvikler seg over tid", "En muskelbetennelse", "Et annet ord for depresjon"], "answer": 1, "why": "Demens er ikke normal aldring, men ulike hjernesykdommer som gir kognitiv svikt og forverres over tid."}, {"q": "Hva er hjerneslag?", "options": ["En allergisk reaksjon i hjernen", "Plutselig forstyrrelse i hjernens blodsirkulasjon på grunn av blodpropp eller blødning", "En infeksjon forårsaket av virus", "En type migrene"], "answer": 1, "why": "Hjerneslag skyldes vanligvis blodpropp (hjerneinfarkt) eller hjerneblødning og krever rask hjelp (ring 113)."}, {"q": "Hvilken struktur kobler nerve- og hormonsystemet tettest sammen?", "options": ["Hippocampus", "Hypothalamus", "Lillehjernen", "Skjoldbruskkjertelen"], "answer": 1, "why": "Hypothalamus styrer hypofysen og er bindeledd mellom nerve- og hormonsystemet."}];
+let order = [...Array(DATA.length).keys()];
+
+function render(){
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = '';
+  order.forEach((idx,i)=>{
+    const item = DATA[idx];
+    const card = document.createElement('section');
+    card.className='card';
+    card.innerHTML = `
+      <div class="q">${i+1}. ${item.q}</div>
+      <div class="options">
+        ${item.options.map((opt,j)=>`<label><input type="radio" name="q${idx}" value="${j}">${opt}</label>`).join('')}
+      </div>
+      <div class="explain" id="exp${idx}">Fasit: <strong>${item.options[item.answer]}</strong><br>${item.why}</div>
+    `;
+    quiz.appendChild(card);
+  });
+}
+
+render();
+
+function score(){
+  let correct = 0; let total = DATA.length;
+  DATA.forEach((item, idx)=>{
+    const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+    const explain = document.getElementById(`exp${idx}`);
+    if(explain) explain.style.display='block';
+    if(chosen && parseInt(chosen.value)===item.answer){
+      correct++;
+      if(chosen.parentElement) chosen.parentElement.classList.add('correct');
+    } else if(chosen) {
+      chosen.parentElement.classList.add('wrong');
+    }
+  });
+  const res = document.getElementById('result');
+  res.style.display='block';
+  res.innerHTML = `<h2>Resultat</h2><p>Du fikk <strong>${correct} / ${DATA.length}</strong> riktige.</p>`;
+}
+
+document.getElementById('submitBtn').addEventListener('click', score);
+
+document.getElementById('shuffleBtn').addEventListener('click', ()=>{
+  order.sort(()=>Math.random()-0.5);
+  render();
+  document.getElementById('result').style.display='none';
+});
+</script>
+</body>
+</html>
